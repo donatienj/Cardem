@@ -252,7 +252,16 @@
 
     .deck[data-deck="D"] { background-color: #8b5a21; }
     .deck[data-deck="D"]::before, .deck[data-deck="D"] span { color: #8b5a21; }
-
+    
+    .deck:hover:not(:disabled) {
+      background-color: #6b7a8a !important;
+      transform: translateY(-1px);
+    }
+    .deck:hover:not(:disabled)::before,
+    .deck:hover:not(:disabled) span {
+      color: #6b7a8a !important;
+    }
+    
     .feedback {
       display: grid;
       grid-template-columns: 1fr;

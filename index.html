@@ -130,7 +130,7 @@
 
     .status-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin: 18px 0;
     }
@@ -327,16 +327,20 @@
   </div>
 
   <main>
-    <section class="status-grid" aria-label="Statut de la tâche">
-      <div class="status">
-        <div class="label">Capital</div>
-        <div id="moneyValue" class="value">2000</div>
-      </div>
-      <div class="status">
-        <div class="label">Dernier résultat net</div>
-        <div id="lastNetValue" class="value neutral">0</div>
-      </div>
-    </section>
+  <section class="status-grid" aria-label="Statut de la tâche">
+        <div class="status">
+          <div class="label">Capital</div>
+          <div id="moneyValue" class="value">2000</div>
+        </div>
+        <div class="status">
+          <div class="label">Dernier gain</div>
+          <div id="lastGainValue" class="value gain">0</div>
+        </div>
+        <div class="status">
+          <div class="label">Dernier malus</div>
+          <div id="lastLossValue" class="value loss">0</div>
+        </div>
+      </section>
 
     <section class="task-panel">
       <div class="deck-grid" aria-label="Paquets de cartes">
@@ -387,7 +391,8 @@
     const participantError = document.querySelector("#participantError");
     const deckButtons = document.querySelectorAll(".deck");
     const moneyValue = document.querySelector("#moneyValue");
-    const lastNetValue = document.querySelector("#lastNetValue");
+    const lastGainValue = document.querySelector("#lastGainValue");
+    const lastLossValue = document.querySelector("#lastLossValue");
     const feedbackNet = document.querySelector("#feedbackNet");
     const feedbackTitle = document.querySelector("#feedbackTitle");
     const feedbackText = document.querySelector("#feedbackText");
@@ -451,7 +456,7 @@
       feedbackTitle.textContent = "Résultat net";
       feedbackText.textContent = "";
 
-      render(net);
+      render(reward, penalty, net);
       showFeedbackNet(net);
 
       if (state.trial >= TOTAL_TRIALS) {
@@ -491,13 +496,11 @@
       }
     }
 
-    function render(lastNet = 0) {
+    function render(lastReward = 0, lastPenalty = 0, lastNet = 0) {
       moneyValue.textContent = state.money.toString();
       moneyValue.classList.toggle("loss", state.money < 0);
-      lastNetValue.textContent = formatSigned(lastNet);
-      lastNetValue.classList.toggle("gain", lastNet > 0);
-      lastNetValue.classList.toggle("loss", lastNet < 0);
-      lastNetValue.classList.toggle("neutral", lastNet === 0);
+      lastGainValue.textContent = `+${lastReward}`;
+      lastLossValue.textContent = lastPenalty > 0 ? `-${lastPenalty}` : "0";
     }
 
     function showFeedbackNet(net) {

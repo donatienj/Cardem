@@ -339,6 +339,10 @@
       <div class="participant-field">
         <label for="participantInput">Numéro participant (7 chiffres)</label>
         <input id="participantInput" type="text" inputmode="numeric" maxlength="7" autocomplete="off" aria-describedby="participantError" aria-invalid="false" placeholder="Ex: 1234567">
+        <div class="participant-field">
+          <label for="passwordInput">Mot de passe</label>
+          <input id="passwordInput" type="password" autocomplete="off" aria-invalid="false" placeholder="Mot de passe">
+        </div>
         <div id="participantError" class="error-text" role="alert"></div>
       </div>
       <button id="startBtn" style="width: 100%;">Valider et Commencer</button>
@@ -383,7 +387,8 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxetkxOkgMJM-Hy3Fm_kAlJLWsx3av7k84SvmjsjWBOjIpirqpmLX58-G0uQIisETE/exec";
-
+    const SECRET_PASSWORD = "CARDEMA2026_IGT.addicto#"; // Modifiez ceci avec votre mot de passe
+    const passwordInput = document.querySelector("#passwordInput");
     const TOTAL_TRIALS = 100;
     const STARTING_MONEY = 2000;
     const DECK_CODES = { A: 1, B: 2, C: 3, D: 4 };
@@ -420,6 +425,9 @@
     startBtn.addEventListener("click", startTask);
     participantInput.addEventListener("input", validateParticipantInput);
     participantInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") startTask();
+    });
+    passwordInput.addEventListener("keypress", (e) => {
       if (e.key === "Enter") startTask();
     });
 
@@ -558,7 +566,9 @@
     }
 
     function validateParticipantInput() {
+      clearParticipantError();
       const value = participantInput.value.trim();
+      const pwd = passwordInput.value.trim();
       if (!value) {
         participantError.textContent = "Renseigne un numéro de participant.";
         participantInput.setAttribute("aria-invalid", "true");
@@ -569,7 +579,13 @@
         participantInput.setAttribute("aria-invalid", "true");
         return false;
       }
-      clearParticipantError();
+      // VÉRIFICATION DU MOT DE PASSE
+      if (pwd !== SECRET_PASSWORD) {
+        participantError.textContent = "Mot de passe incorrect.";
+        passwordInput.setAttribute("aria-invalid", "true");
+        return false;
+      }
+      passwordInput.setAttribute("aria-invalid", "false");
       return true;
     }
 

@@ -318,6 +318,16 @@
       .deck-grid { grid-template-columns: 1fr; }
       .deck { min-height: 170px; }
     }
+    
+    @keyframes popEffect {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); filter: brightness(1.2); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popEffect 400ms ease-out forwards;
+      display: inline-block; 
+    }
   </style>
 </head>
 <body>
@@ -510,6 +520,16 @@
       moneyValue.classList.toggle("loss", state.money < 0);
       lastGainValue.textContent = `+${lastReward}`;
       lastLossValue.textContent = lastPenalty > 0 ? `-${lastPenalty}` : "0";
+      // Déclenchement de l'animation si un tirage a eu lieu
+      if (state.trial > 0) {
+        lastGainValue.classList.remove("animate-pop");
+        lastLossValue.classList.remove("animate-pop");
+        // Forcer le reflow pour réinitialiser l'animation
+        void lastGainValue.offsetWidth;
+        void lastLossValue.offsetWidth;
+        lastGainValue.classList.add("animate-pop");
+        lastLossValue.classList.add("animate-pop");
+      }
     }
 
     function showFeedbackNet(net) {
